@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birdie &amp; Claire · Generate | Sisi Wang</title>
+    <meta name="description" content="Birdie & Claire, a closet curator built with Generate in Fall 2026. The profile, saved outfits, collections and settings I designed as software designer, from research to the live site.">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <link rel="stylesheet" href="../assets/css/case-study.css">
+    <link rel="stylesheet" href="../styles/club-work.css">
+    <link rel="stylesheet" href="../styles/generate.css">
+    <link rel="stylesheet" href="../assets/css/site-controls.css?v=8">
+</head>
+
+<body>
+
+    <div class="back-button">
+        <a href="projects.html#club-generate">&larr; Back to Projects</a>
+    </div>
+
+    <header class="case-hero">
+        <p class="case-kicker">Club Work &middot; Generate &middot; Fall 2026</p>
+        <h1 class="case-title">Birdie &amp; Claire&rsquo;s <em>closet curator</em></h1>
+        <p class="case-subtitle">A styling tool for an independent clothing brand. You build outfits from the pieces you own and the brand&rsquo;s catalog, then save them, sort them and shop the look. I designed the profile, where every outfit lives once it&rsquo;s made.</p>
+
+        <div class="case-meta">
+            <div class="meta-item">
+                <span class="meta-label">Term</span>
+                <span class="meta-value">Fall 2026</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">My role</span>
+                <span class="meta-value">Software designer</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Client</span>
+                <span class="meta-value">Birdie &amp; Claire</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Tools</span>
+                <span class="meta-value">Figma &middot; FigJam</span>
+            </div>
+        </div>
+
+        <div class="gen-hero-links">
+            <a class="case-btn" href="https://birdie-and-claire.vercel.app/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="case-btn case-btn--ghost" href="https://birdie-and-claire-playground.vercel.app/my-pieces" target="_blank" rel="noopener">Try the prototype <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="case-btn case-btn--ghost" href="https://www.figma.com/deck/VSDyTXZyQTfMui99J5J7ht" target="_blank" rel="noopener">Final presentation <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+    </header>
+
+    <nav class="case-jumpnav" aria-label="Section navigation">
+        <a href="#glance">At a glance</a>
+        <a href="#research">Research</a>
+        <a href="#iterations">Iterations</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#system">Design system</a>
+        <a href="#brandbook">Brand book</a>
+    </nav>
+
+    <section class="case-overview" id="glance">
+        <h2>At a glance</h2>
+        <div class="gen-intro">
+            <p>Generate is Northeastern&rsquo;s student-led product studio. Each semester a team of designers and engineers builds a real product for a real client. Ours was Birdie &amp; Claire, a women&rsquo;s clothing brand that knits every piece to order and designs it to be worn for years.</p>
+            <figure class="gen-team-photo">
+                <span class="frame-body"><img src="../assets/images/generate/team/team-stairs.jpg" width="1800" height="1350" alt="The Birdie and Claire team on a staircase"></span>
+                <figcaption>The Birdie &amp; Claire team, Fall 2026</figcaption>
+            </figure>
+        </div>
+
+        <div class="gen-glance">
+            <div>
+                <span>The problem</span>
+                <p>Shoppers struggle to picture how separate pieces work together, and generic suggestions ignore what&rsquo;s already in their closet.</p>
+            </div>
+            <div>
+                <span>My part</span>
+                <p>I owned the profile end to end: Saved Outfits, Collections, My Pieces, Outfit Detail and Settings, from lo-fi to the frames engineers built from.</p>
+            </div>
+            <div>
+                <span>The outcome</span>
+                <p>A live site, a coded design system and a working prototype of my whole area, shipped in one semester.</p>
+            </div>
+        </div>
+
+        <h3 class="gen-sub">How the product works</h3>
+        <ol class="gen-steps">
+            <li><b>Get to know you</b>Style, fit and the occasions in your life.</li>
+            <li><b>Add what you own</b>The pieces already in your closet.</li>
+            <li><b>Outfits for you</b>Built around your taste.</li>
+            <li><b>Make it yours</b>Swap pieces in the outfit editor.</li>
+            <li class="is-mine"><b>Save &amp; shop</b>Keep outfits, sort them, buy the look. <em>My part</em></li>
+        </ol>
+
+        <a class="gen-browser-frame" href="https://birdie-and-claire.vercel.app/" target="_blank" rel="noopener" aria-label="Open the live Birdie and Claire site in a new tab">
+            <span class="gen-chrome" aria-hidden="true"><i></i><i></i><i></i><span>birdie-and-claire.vercel.app</span><b>Live &#8599;</b></span>
+            <img src="../assets/images/generate/screens/live-home.jpg" width="2400" height="1500" alt="The live Birdie and Claire home page: Meet Birdie and Claire's closet curator">
+        </a>
+    </section>
+
+    <main class="case-sections">
+
+        <!-- 01 -->
+        <section class="case-section" id="research">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2>Research</h2>
+            </div>
+            <p class="section-intro">Before any wireframes I worked out three things: who I was designing for, where my pages sit in the product, and how it should feel.</p>
+
+            <!-- 1a persona -->
+            <div class="gen-step-head"><span>1a</span><h3>Example user persona</h3></div>
+            <p class="gen-step-lede">I wrote one of the team&rsquo;s personas: a loyal customer who buys a few good pieces and wants more ways to wear them.</p>
+
+            <div class="gen-persona">
+                <div class="gen-persona-id">
+                    <img src="../assets/images/generate/prep/persona-avatar.jpg" width="480" height="476" alt="Persona avatar" loading="lazy">
+                    <div>
+                        <b>Charlotte Morgan</b>
+                        <em>The Capsule-Coordinator</em>
+                        <p>52 &middot; Marketing consultant &middot; Boston</p>
+                        <p class="gen-persona-bio">Buys versatile, high-quality clothing she can wear for years. Loyal to a few brands she trusts. Likes trying new colours and accessories, but struggles to picture separate pieces together.</p>
+                    </div>
+                </div>
+                <ul class="gen-sliders" aria-label="Personality">
+                    <li style="--v:46%"><span>Introvert</span><span>Extrovert</span></li>
+                    <li style="--v:79%"><span>Analytical</span><span>Creative</span></li>
+                    <li style="--v:39%"><span>Busy</span><span>Time rich</span></li>
+                    <li style="--v:96%"><span>Messy</span><span>Organized</span></li>
+                    <li style="--v:20%"><span>Independent</span><span>Team player</span></li>
+                    <li style="--v:89%"><span>Passive</span><span>Active</span></li>
+                </ul>
+            </div>
+
+            <div class="gen-wnf">
+                <div>
+                    <span class="is-want">Wants</span>
+                    <ul>
+                        <li>New ways to style what she owns</li>
+                        <li>To try combinations without changing clothes</li>
+                        <li>Fresh ideas without hours on social media</li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="is-need">Needs</span>
+                    <ul>
+                        <li>Suggestions that are easy to save and revisit</li>
+                        <li>Product detail and prices</li>
+                        <li>Readable text and clearly visible buttons</li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="is-frus">Frustrations</span>
+                    <ul>
+                        <li>Hard to see pieces together when shopping online</li>
+                        <li>Recommendations ignore her wardrobe</li>
+                        <li>Keeps wearing the same combinations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="gen-bridge">
+                <h4>From her needs to my screens</h4>
+                <ol>
+                    <li><span>Save favourite outfits and come back to them</span><b>Saved Outfits &amp; Collections</b></li>
+                    <li><span>See product detail and prices</span><b>Outfit Detail splits pieces you own from pieces to buy</b></li>
+                    <li><span>Shopping should never feel mandatory</span><b>Add to cart is offered next to each piece, never forced</b></li>
+                    <li><span>Familiar interactions, no tutorial</span><b>A standard sidebar, tabs and modals across the profile</b></li>
+                </ol>
+            </div>
+
+            <!-- 1b sitemap -->
+            <div class="gen-step-head"><span>1b</span><h3>Where my pages sit</h3></div>
+            <p class="gen-step-lede">The team mapped the whole product together. Every path starts at sign up and runs through Home, then splits into three branches. The pink parts are the ones I designed: the Profile branch, and Outfit Detail, which every outfit opens into, from anywhere.</p>
+
+            <div class="gen-sitemap" aria-label="Sitemap of the whole product, with the parts I designed marked">
+                <ol class="gen-path" aria-label="Getting started">
+                    <li>Landing</li><li>Sign up</li><li>Verify email</li><li>Add your pieces <small>Sync Shop, or by hand</small></li><li>Style &amp; fit <small>Or skip</small></li><li class="is-home">Home</li>
+                </ol>
+
+                <div class="gen-tree">
+                    <div class="gen-col">
+                        <span class="gen-branch">Plan for an occasion</span>
+                        <div class="gen-node">
+                            <b>Occasion</b>
+                            <ul><li>Pick a preset: party, wedding, work</li><li>Or type your own event</li></ul>
+                        </div>
+                        <div class="gen-node">
+                            <b>Details</b>
+                            <ul><li>Weather and vibe</li><li>Pieces you want to wear</li><li>Custom instructions</li></ul>
+                        </div>
+                        <div class="gen-node">
+                            <b>Results</b>
+                            <ul><li>About five outfits</li><li>Regenerate for more</li></ul>
+                        </div>
+                    </div>
+
+                    <div class="gen-col">
+                        <span class="gen-branch">Create an outfit</span>
+                        <div class="gen-node">
+                            <b>Outfit editor</b>
+                            <ul><li>See the whole outfit at once</li></ul>
+                        </div>
+                        <div class="gen-node">
+                            <b>Swap a piece</b>
+                            <ul><li>Suggested</li><li>Pieces you own</li><li>The full catalog</li><li>Staples from other brands</li></ul>
+                        </div>
+                        <div class="gen-node">
+                            <b>Save</b>
+                            <ul><li>Name the outfit</li><li>Pick or create a collection</li></ul>
+                        </div>
+                    </div>
+
+                    <div class="gen-col is-mine">
+                        <span class="gen-branch is-mine">Profile <em>My part</em></span>
+                        <div class="gen-node is-mine">
+                            <b>Saved Outfits</b>
+                            <ul><li>All outfits</li><li>Collections: create, rename, delete</li><li>Filter by piece, season, colour</li></ul>
+                        </div>
+                        <div class="gen-node is-mine">
+                            <b>My Pieces</b>
+                            <ul><li>Add a piece, or re-sync a Shop account</li><li>Each piece: store link, outfits that use it, what it&rsquo;s paired with most</li></ul>
+                        </div>
+                        <div class="gen-node is-mine">
+                            <b>Settings</b>
+                            <ul><li>Your info: email, Shop account</li><li>Style preferences: tops, necklines, shoes</li></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="gen-join" aria-hidden="true">Every outfit, from any branch or a shared link, opens</p>
+
+                <div class="gen-hub">
+                    <span class="gen-branch is-mine">Outfit Detail <em>My part</em></span>
+                    <ul>
+                        <li><b>Customize</b> Opens the outfit editor</li>
+                        <li><b>Save</b> To all outfits or a collection</li>
+                        <li><b>Share</b> Copy a link</li>
+                        <li><b>Pieces</b> What you own, and where to buy the rest</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 1c moodboard -->
+            <div class="gen-step-head"><span>1c</span><h3>How it should feel</h3></div>
+            <p class="gen-step-lede">Each designer pitched a direction for the brand. Mine was <strong>Timeless</strong>: quiet luxury in natural textures and warm tones, where every element feels calm and refined.</p>
+
+            <figure class="gen-mood">
+                <span class="frame-body"><img src="../assets/images/generate/prep/mood-timeless.jpg" width="2048" height="956" alt="The Timeless moodboard: draped brown fabric, an arched wooden door, a curved white staircase, a camel coat, a cream bag and a monogram" loading="lazy"></span>
+                <figcaption>
+                    <span class="gen-swatches" aria-label="Colour scheme"><i style="background:#B1A396"></i><i style="background:#846459"></i><i style="background:#3D3C4C"></i><i style="background:#95836B"></i></span>
+                    <span>Timeless &middot; refined &middot; warm &middot; sculptural &middot; calm</span>
+                </figcaption>
+            </figure>
+            <p class="gen-step-note">Where it landed: the final brand kept the warm neutrals, the serif voice and the room to breathe.</p>
+        </section>
+
+        <!-- 02 -->
+        <section class="case-section" id="iterations">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2>Iterations</h2>
+            </div>
+            <p class="section-intro">Three of my screens, each through three rounds: lo-fi for structure, mid-fi for real content, hi-fi in the brand. Every round shows the same page, uncropped at its own size, so switching shows exactly what changed.</p>
+
+            <div class="gen-fid" data-fid>
+                <div class="gen-fid-head">
+                    <h3><span>A</span>Saved Outfits</h3>
+                    <div class="gen-seg" role="group" aria-label="Round for Saved Outfits">
+                        <button type="button" aria-pressed="true" data-src="../assets/images/generate/iter/saved-lo.jpg" data-h="1559" data-alt="Lo-fi Saved Outfits: a radio side nav and a grid of placeholder cards" data-note="Structure only. A three-item side nav (Pieces I Own, Saved Outfits, Settings), All and Collections counts, and Add, Edit and Filter for the whole grid.">Lo-fi</button>
+                        <button type="button" aria-pressed="false" data-src="../assets/images/generate/iter/saved-mid.jpg" data-h="1559" data-alt="Mid-fi Saved Outfits with real outfits and a card menu open" data-note="Real outfits. A global Edit mode felt heavy, so each card got its own menu: add to collection, edit, share, delete. An Add tile sits at the end of the grid.">Mid-fi</button>
+                        <button type="button" aria-pressed="false" data-src="../assets/images/generate/iter/saved-hi.jpg" data-h="1559" data-alt="Hi-fi Saved Outfits with the card menu open" data-note="The profile joins the app sidebar, with collections nested under Saved Outfits. The card menu keeps Edit, Add to collection and Share together and sets Delete apart in red. The end tile asks &ldquo;Something else? Add your own&rdquo;.">Hi-fi</button>
+                    </div>
+                </div>
+                <div class="gen-fid-stage">
+                    <span class="frame-body"><img src="../assets/images/generate/iter/saved-lo.jpg" width="2400" height="1559" alt="Lo-fi Saved Outfits: a radio side nav and a grid of placeholder cards" loading="lazy"></span>
+                    <span class="gen-fid-badge" aria-hidden="true">Lo-fi</span>
+                </div>
+                <p class="gen-fid-note" aria-live="polite"><b>What changed</b><span>Structure only. A three-item side nav (Pieces I Own, Saved Outfits, Settings), All and Collections counts, and Add, Edit and Filter for the whole grid.</span></p>
+            </div>
+
+            <div class="gen-fid" data-fid>
+                <div class="gen-fid-head">
+                    <h3><span>B</span>Outfit Detail</h3>
+                    <div class="gen-seg" role="group" aria-label="Round for Outfit Detail">
+                        <button type="button" aria-pressed="true" data-src="../assets/images/generate/iter/detail-lo.jpg" data-h="1770" data-alt="Lo-fi Outfit Detail: the outfit on the left, its pieces on the right" data-note="The outfit large on the left, its pieces listed on the right, each marked &ldquo;You own this&rdquo; or &ldquo;Find to buy&rdquo;. Customize, Save and Share sit under the title.">Lo-fi</button>
+                        <button type="button" aria-pressed="false" data-src="../assets/images/generate/iter/detail-mid.jpg" data-h="2138" data-alt="Mid-fi Outfit Detail with add to cart on each piece" data-note="Save and Share move to the top corner and Customize onto the outfit itself. Pieces to buy get Add to cart and View product, with Add all to cart and external pieces below.">Mid-fi</button>
+                        <button type="button" aria-pressed="false" data-src="../assets/images/generate/iter/detail-hi.jpg" data-h="1559" data-alt="Hi-fi Outfit Detail inside the app sidebar" data-note="Inside the app sidebar, with one action row: Customize, Save outfit, Share. Owned pieces read &ldquo;From your closet&rdquo;, extra pieces fold away, and Add all to cart buys the whole look.">Hi-fi</button>
+                    </div>
+                </div>
+                <div class="gen-fid-stage">
+                    <span class="frame-body"><img src="../assets/images/generate/iter/detail-lo.jpg" width="2400" height="1770" alt="Lo-fi Outfit Detail: the outfit on the left, its pieces on the right" loading="lazy"></span>
+                    <span class="gen-fid-badge" aria-hidden="true">Lo-fi</span>
+                </div>
+                <p class="gen-fid-note" aria-live="polite"><b>What changed</b><span>The outfit large on the left, its pieces listed on the right, each marked &ldquo;You own this&rdquo; or &ldquo;Find to buy&rdquo;. Customize, Save and Share sit under the title.</span></p>
+            </div>
+
+            <div class="gen-fid" data-fid>
+                <div class="gen-fid-head">
+                    <h3><span>C</span>Style preferences</h3>
+                    <div class="gen-seg" role="group" aria-label="Round for Style preferences">
+                        <button type="button" aria-pressed="true" data-src="../assets/images/generate/iter/style-lo.jpg" data-h="2152" data-alt="Lo-fi Style Preferences page with a grid of fit cards" data-note="A full page inside Settings: a grid of fit cards (sleeves, necklines, shoes) behind one Edit button, and a free-text description of your style below.">Lo-fi</button>
+                        <button type="button" aria-pressed="false" data-src="../assets/images/generate/iter/style-mid.jpg" data-h="2059" data-alt="Mid-fi Style Preferences with labelled fit options" data-note="Every option gets a name: long sleeve, short sleeve, crew neck, v-neck, sneakers, high heels, boots. Still a long page you have to leave the app to reach.">Mid-fi</button>
+                        <button type="button" aria-pressed="false" data-src="../assets/images/generate/iter/style-hi.jpg" data-h="1559" data-alt="Hi-fi Tops picker inside the settings modal" data-note="Preferences move into a settings modal over the page you were on, so you never lose your place. Each group opens its own picker: photo cards with checkboxes, a running count, and Save tops.">Hi-fi</button>
+                    </div>
+                </div>
+                <div class="gen-fid-stage">
+                    <span class="frame-body"><img src="../assets/images/generate/iter/style-lo.jpg" width="2400" height="2152" alt="Lo-fi Style Preferences page with a grid of fit cards" loading="lazy"></span>
+                    <span class="gen-fid-badge" aria-hidden="true">Lo-fi</span>
+                </div>
+                <p class="gen-fid-note" aria-live="polite"><b>What changed</b><span>A full page inside Settings: a grid of fit cards (sleeves, necklines, shoes) behind one Edit button, and a free-text description of your style below.</span></p>
+            </div>
+            <p class="frame-hint">Click any screen to see it larger</p>
+        </section>
+
+        <!-- 03 -->
+        <section class="case-section" id="prototype">
+            <div class="section-head">
+                <span class="section-num">03</span>
+                <h2>The Prototype</h2>
+            </div>
+            <p class="section-intro">I built my area as a working prototype in the team&rsquo;s playground, straight from my hi-fi frames. These are recordings of it, playing on their own: four flows, one after another.</p>
+
+            <div class="gen-player" id="genPlayer">
+                <div class="gen-player-tabs" role="tablist" aria-label="Prototype flows">
+                    <button type="button" role="tab" aria-selected="true" data-flow="saved"><i></i><b>Save &amp; organize</b><span>Add an outfit to collections, then open one</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-flow="detail"><i></i><b>Outfit Detail</b><span>Open an outfit, see its pieces, save and share</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-flow="pieces"><i></i><b>My Pieces</b><span>Browse your closet and add your own piece</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-flow="settings"><i></i><b>Style preferences</b><span>Edit your tops without leaving the page</span></button>
+                </div>
+                <div class="gen-browser-frame gen-player-frame">
+                    <span class="gen-chrome" aria-hidden="true"><i></i><i></i><i></i><span>birdie-and-claire-playground.vercel.app</span><b>Recording</b></span>
+                    <video id="genVideo" muted playsinline preload="auto" poster="../assets/images/generate/flows/saved.jpg" width="1440" height="900" aria-label="Recording of the Save and organize flow">
+                        <source src="../assets/images/generate/flows/saved.webm" type="video/webm">
+                    </video>
+                    <span class="gen-player-bar" aria-hidden="true"><span id="genVideoBar"></span></span>
+                </div>
+            </div>
+
+            <div class="gen-history">
+                <h3>How it came together</h3>
+                <ol>
+                    <li><b>Built from Figma.</b> My Pieces first, then the full Saved Outfits, Outfit Detail and My Pieces flow, with every overlay state and the transitions between them.</li>
+                    <li><b>Easier to find your way.</b> A clearer back button on Outfit Detail, and each collection on its own page with a simple header.</li>
+                    <li><b>Real clothes.</b> Product photos for every outfit, piece and collection, shown as larger overlapping flat-lays, with no grey figure behind them so items match across the product.</li>
+                    <li><b>A moment of delight.</b> A &ldquo;getting dressed&rdquo; loading animation while an outfit opens.</li>
+                    <li><b>Settings v2.</b> Your info and style preferences rebuilt as a modal, with a photo on every option card.</li>
+                </ol>
+                <a class="case-btn" href="https://birdie-and-claire-playground.vercel.app/my-pieces" target="_blank" rel="noopener">Try the prototype yourself <span aria-hidden="true">&#8599;</span></a>
+            </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="case-section" id="system">
+            <div class="section-head">
+                <span class="section-num">04</span>
+                <h2>Design System</h2>
+            </div>
+            <p class="section-intro">The designers shared one component library with every state drawn out, and the outfit card, image option card and modals came out of my flows. Engineering rebuilt the library in code as a live playground, so every component can be tried in every state.</p>
+
+            <div class="gen-play">
+                <a class="gen-browser-frame" href="https://birdie-and-claire.vercel.app/playground" target="_blank" rel="noopener" aria-label="Open the live design system playground in a new tab">
+                    <span class="gen-chrome" aria-hidden="true"><i></i><i></i><i></i><span>birdie-and-claire.vercel.app/playground</span><b>Live &#8599;</b></span>
+                    <img src="../assets/images/generate/screens/live-playground.jpg" width="2400" height="1500" alt="The live design system playground: a list of components on the left and every button state on the right" loading="lazy">
+                </a>
+                <div class="gen-play-text">
+                    <span class="gen-label">Live in code</span>
+                    <h3>The design system playground</h3>
+                    <p>Every component from the library, coded and clickable: buttons, chips, segmented controls, outfit and collection cards, empty states and more, in every state.</p>
+                    <a class="case-btn" href="https://birdie-and-claire.vercel.app/playground" target="_blank" rel="noopener">Open the playground <span aria-hidden="true">&#8599;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="case-section" id="brandbook">
+            <div class="section-head">
+                <span class="section-num">05</span>
+                <h2>Brand Book</h2>
+            </div>
+            <p class="section-intro">The brand book for the platform: who Birdie &amp; Claire is, the values the tool should share, the tone, the postmark logo, colour, type and mockups. Flip through it with the arrows or your keyboard.</p>
+
+            <div class="gen-book" id="genBook" tabindex="0" aria-roledescription="flipbook" aria-label="Birdie and Claire brand book">
+                <div class="gen-book-stage is-cover">
+                    <span class="frame-body"><img id="genBookImg" src="../assets/images/generate/brandbook/bb-00.jpg" width="612" height="612" alt="Brand book cover"></span>
+                </div>
+                <div class="gen-book-bar">
+                    <span class="gen-book-label" aria-live="polite"><b id="genBookNo">00</b><span id="genBookName">Cover</span></span>
+                    <span class="gen-book-progress" aria-hidden="true"><span id="genBookBar"></span></span>
+                    <span class="gen-arrows">
+                        <button class="gen-arrow" type="button" id="genBookPrev" aria-label="Previous spread">&larr;</button>
+                        <button class="gen-arrow" type="button" id="genBookNext" aria-label="Next spread">&rarr;</button>
+                    </span>
+                </div>
+            </div>
+            <p class="frame-hint"><a href="https://www.figma.com/design/oPKUetZyR06nTL9jjhj2Yy/%F0%9F%8E%A8-Birdie-and-Claire-Design?node-id=7956-3545" target="_blank" rel="noopener">Open the brand book in Figma &#8599;</a></p>
+            <a class="cw-back gen-end-link" href="experience.html#generate">Read about the club on the Experience page <span aria-hidden="true">&rarr;</span></a>
+        </section>
+
+
+    </main>
+
+    <a href="#" class="to-top">&uarr; Back to top</a>
+
+    <footer class="site-footer">
+        <div class="footer-line"></div>
+        <p>Designed &amp; Developed by <span class="footer-name">Sisi Wang</span> <span class="footer-credit">(with the help of Claude)</span></p>
+        <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function swap(img, src, alt, cls) {
+            if (reduce) { img.src = src; img.alt = alt; return; }
+            img.classList.add(cls);
+            setTimeout(function () {
+                img.src = src; img.alt = alt;
+                var done = function () { img.classList.remove(cls); };
+                if (img.complete) requestAnimationFrame(done); else img.onload = done;
+            }, 180);
+        }
+
+        /* Iterations: lo-fi / mid-fi / hi-fi of one page, all the same size. */
+        document.querySelectorAll('[data-fid]').forEach(function (box) {
+            var img = box.querySelector('.gen-fid-stage img');
+            var badge = box.querySelector('.gen-fid-badge');
+            var note = box.querySelector('.gen-fid-note span');
+            var btns = box.querySelectorAll('.gen-seg button');
+            btns.forEach(function (b) {
+                new Image().src = b.dataset.src;
+                b.addEventListener('click', function () {
+                    if (b.getAttribute('aria-pressed') === 'true') return;
+                    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+                    swap(img, b.dataset.src, b.dataset.alt, 'is-swapping');
+                    setTimeout(function () { img.setAttribute('height', b.dataset.h); }, reduce ? 0 : 180);
+                    badge.textContent = b.textContent;
+                    note.innerHTML = b.dataset.note;
+                });
+            });
+        });
+
+        /* Prototype: four recorded flows that play one after another. */
+        var player = document.getElementById('genPlayer');
+        if (player) {
+            var video = document.getElementById('genVideo');
+            var bar = document.getElementById('genVideoBar');
+            var ftabs = Array.prototype.slice.call(player.querySelectorAll('[data-flow]'));
+            var cur = 0, inView = false;
+            var load = function (i, play) {
+                cur = i;
+                var f = ftabs[i].dataset.flow;
+                ftabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); });
+                video.poster = '../assets/images/generate/flows/' + f + '.jpg';
+                video.src = '../assets/images/generate/flows/' + f + '.webm';
+                video.setAttribute('aria-label', 'Recording of the ' + ftabs[i].querySelector('b').textContent + ' flow');
+                bar.style.width = '0%';
+                if (play) video.play().catch(function () {});
+            };
+            ftabs.forEach(function (t, i) { t.addEventListener('click', function () { load(i, true); }); });
+            video.addEventListener('ended', function () { load((cur + 1) % ftabs.length, inView); });
+            video.addEventListener('timeupdate', function () {
+                if (video.duration) bar.style.width = (video.currentTime / video.duration * 100) + '%';
+            });
+            if (reduce) {
+                video.controls = true;
+            } else if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (es) {
+                    inView = es[0].isIntersecting;
+                    if (inView) video.play().catch(function () {}); else video.pause();
+                }, { threshold: 0.35 }).observe(video);
+            } else {
+                video.autoplay = true;
+            }
+        }
+
+        /* Brand book flipbook. */
+        var pages = [
+            ['00', 'Cover'], ['01', 'Contents'], ['02', 'Brand intro · Client identity'], ['03', 'Brand values'],
+            ['04', 'Brandscape · Brand tone'], ['05', 'Moodboard'], ['06', 'Logo · Postmark'], ['07', 'Color'],
+            ['08', 'Typography'], ['09', 'Mockups · Home · Edit outfit'], ['10', 'Mockups · Saved outfits · Add pieces'],
+            ['12', 'Closing']
+        ];
+        var book = document.getElementById('genBook');
+        if (book) {
+            var bImg = document.getElementById('genBookImg');
+            var stage = book.querySelector('.gen-book-stage');
+            var prev = document.getElementById('genBookPrev');
+            var next = document.getElementById('genBookNext');
+            var at = 0;
+            var file = function (i) { return '../assets/images/generate/brandbook/bb-' + pages[i][0] + '.jpg'; };
+            pages.forEach(function (_, i) { new Image().src = file(i); });
+            var go = function (i) {
+                if (i < 0 || i >= pages.length || i === at) return;
+                var dir = i > at ? 'flip-next' : 'flip-prev';
+                at = i;
+                swap(bImg, file(i), 'Brand book: ' + pages[i][1], dir);
+                stage.classList.toggle('is-cover', i === 0);
+                document.getElementById('genBookNo').textContent = ('0' + i).slice(-2);
+                document.getElementById('genBookName').textContent = pages[i][1];
+                document.getElementById('genBookBar').style.width = (i / (pages.length - 1) * 100) + '%';
+                prev.disabled = i === 0;
+                next.disabled = i === pages.length - 1;
+            };
+            prev.disabled = true;
+            prev.addEventListener('click', function () { go(at - 1); });
+            next.addEventListener('click', function () { go(at + 1); });
+            book.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') { go(at + 1); e.preventDefault(); }
+                if (e.key === 'ArrowLeft') { go(at - 1); e.preventDefault(); }
+            });
+        }
+    })();
+    </script>
+    <script src="../assets/js/case-study.js"></script>
+    <script src="../assets/js/site-controls.js?v=5"></script>
+</body>
+
+</html>

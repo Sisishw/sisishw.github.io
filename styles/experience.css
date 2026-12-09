@@ -2477,10 +2477,11 @@ body .cl-name {
 body .cl-name em { font-family: var(--font-serif) !important; color: var(--pink-deep); }
 
 body .cl-about {
-  font-family: var(--font-serif) !important;
-  font-style: italic;
-  font-size: 1.08rem;
-  line-height: 1.45;
+  font-family: var(--font-sans) !important;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--ink-2);
 }
 
@@ -2562,6 +2563,31 @@ body .cl-label {
 .cl-link:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 3px; }
 
 /* ---- the clubs still being written up ---- */
+/* Generate: the third card runs the full width, photo beside the story. */
+.cl-card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+.cl-card--wide .cl-media {
+  aspect-ratio: auto;
+  min-height: 100%;
+  border-bottom: 0;
+  border-right: 1px solid rgba(23, 23, 27, 0.08);
+}
+/* The team photo is square: shown whole at its own proportion. */
+.cl-card--wide .cl-media { align-self: start; background: none; }
+.cl-card--wide .cl-media img { position: static; width: 100%; height: auto; object-fit: contain; }
+.cl-card.cl-card--wide::before { background: var(--pink-deep); }
+.cl-card.cl-card--wide .cl-kicker span:first-child { color: var(--pink-deep); }
+.cl-card.cl-card--wide .cl-list li::before { background: var(--pink); }
+.cl-card.cl-card--wide .cl-link:hover { background: var(--pink-deep); }
+.cl-card.cl-card--wide .cl-link--quiet:hover { background: none; color: var(--pink-deep); }
+@media (max-width: 900px) {
+  .cl-card--wide { display: flex; }
+  .cl-card--wide .cl-media { border-right: 0; border-bottom: 1px solid rgba(23, 23, 27, 0.08); }
+}
+
 .cl-more { grid-column: 1 / -1; margin-top: 10px; }
 .cl-more-row {
   display: grid;

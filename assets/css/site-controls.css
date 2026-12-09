@@ -539,7 +539,8 @@ body .site-brand-home svg { width: 11px; height: 11px; display: block; }
 body .site-brand:hover .site-brand-home { background: var(--pink-deep); color: #fff; transform: translateX(2px); }
 body .site-brand:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 2px; }
 body .site-brand.is-current { background: var(--ink); border-color: var(--ink); color: #fff; }
-body .site-brand.is-current .site-brand-home { background: rgba(255, 255, 255, 0.16); color: #fff; }
+/* On the home page itself there is nowhere to go back to: drop the whole home button. */
+body .site-brand.is-current { visibility: hidden; pointer-events: none; }
 
 /* The home mark is the tab icon's fish, drawn flat. On hover it
    swims a little way forward, flicks its tail and lets out bubbles. */

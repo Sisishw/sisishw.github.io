@@ -607,6 +607,10 @@ body .course-title {
 }
 .course-link:hover .course-go { background: var(--ink); color: #fff; border-color: var(--ink); transform: rotate(-35deg); }
 .course-row.is-wip .course-link:hover .course-go { transform: none; }
+/* Folded, the course list holds still: no hover shift, tint or turning arrow until it is opened. */
+.course-list.is-folded .course-link:hover { padding-left: 0; padding-right: 0; background: none; }
+.course-list.is-folded .course-link:hover .course-num { color: var(--ink-3); }
+.course-list.is-folded .course-link:hover .course-go { background: none; color: var(--ink); border-color: var(--line); transform: none; }
 .course-go-label {
     display: block;
     font-family: var(--font-mono) !important;
@@ -821,6 +825,7 @@ body .cp-title em { font-family: var(--font-serif) !important; color: var(--acce
     padding-top: 14px;
 }
 .cp-open {
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1188,7 +1193,10 @@ body .hp-title em { font-family: var(--font-serif) !important; color: var(--pink
    the other internships (the system's three colours, nothing else). */
 #grp-web    { --g: var(--pink-deep);  --g-mid: var(--pink);  --g-soft: var(--pink-soft); }
 #grp-coop   { --g: var(--blue-deep);  --g-mid: var(--blue);  --g-soft: var(--blue-soft); }
-#grp-intern { --g: var(--ink);        --g-mid: var(--ink-3); --g-soft: var(--paper-2); }
+/* A third colour, a soft purple, for this group only: it sits between the pink and the blue. */
+#grp-intern { --g: #6B4C9A;           --g-mid: #B9A3DE;      --g-soft: #EEE7F8; }
+/* Other Internship Projects sit on their own band, edge to edge,
+   with the faint grid from Highlights, so the third group reads apart. */
 
 .work-group .group-head { border-top: 2px solid var(--g); }
 .work-group .group-code { background: var(--g); border-radius: 50%; }
@@ -1208,7 +1216,7 @@ body .hp-title em { font-family: var(--font-serif) !important; color: var(--pink
 /* the index up top uses the same colours */
 .p-index a[href="#grp-web"] span    { color: var(--pink-deep); }
 .p-index a[href="#grp-coop"] span   { color: var(--blue-deep); }
-.p-index a[href="#grp-intern"] span { color: var(--ink); }
+.p-index a[href="#grp-intern"] span { color: #6B4C9A; }
 
 /* ===== One colour per section =====
    Each section's title word (and its little number above) takes its
@@ -1264,13 +1272,23 @@ body .proj-section .sec-head h2 em { color: var(--s, var(--blue-deep)); }
     left: -100vmax;
     right: -100vmax;
     height: 8px;
+    z-index: 1;
     pointer-events: none;
     background: linear-gradient(90deg, var(--blue), var(--pink), var(--blue), var(--pink));
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0.5 12 4 T24 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") 0 50% / 24px 8px repeat-x;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0.5 12 4 T24 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") 0 50% / 24px 8px repeat-x;
 }
-.hl-wave--top { top: -4px; }
-.hl-wave--bottom { bottom: -4px; }
+.hl-wave--top { top: 0; }
+/* The same waterline between Beyond the Classroom and Club Work. */
+.sec-wave {
+    height: 8px;
+    margin-top: 110px;
+    background: linear-gradient(90deg, var(--blue), var(--pink), var(--blue), var(--pink));
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0.5 12 4 T24 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") 0 50% / 24px 8px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 Q6 0.5 12 4 T24 4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") 0 50% / 24px 8px repeat-x;
+}
+.sec-wave + .proj-section { padding-top: 110px; }
+.hl-wave--bottom { bottom: 0; }
 
 /* bigger title, and a "Featured" tag on each card */
 body .hl-proj .sec-head h2 { font-size: clamp(3.6rem, 7.4vw, 6.2rem); }
@@ -1298,3 +1316,38 @@ body .hp-card--article .hp-badge { background: var(--blue-deep); box-shadow: 0 8
 .hl-proj .hp-card:hover { transform: translateY(-4px); box-shadow: 0 50px 80px -44px rgba(23, 23, 27, 0.5); }
 @media (prefers-reduced-motion: reduce) { .hl-proj .hp-card { transition: none; } }
 .hp-card--article .hp-cover-top { top: 62px; }
+
+/* ---- Highlights: Generate runs the full width, the live site beside its story ---- */
+.hp-card--generate {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+}
+.hp-card--generate .hp-shot { margin: 22px; }
+.hp-card--generate .hp-body { padding-left: 14px; }
+.hp-card--generate .hp-badge { top: 64px; background: var(--ink); box-shadow: 0 8px 18px -8px rgba(23, 23, 27, 0.6); }
+
+/* ---- Club Work: with Generate in, SCOUT Lab takes the free cell ---- */
+#sec-clubs .club-soon {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    align-content: stretch;
+}
+#sec-clubs .club-soon-item {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+        radial-gradient(rgba(23, 23, 27, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+        var(--paper);
+}
+@media (max-width: 900px) {
+    .hp-card--generate { display: flex; }
+    .hp-card--generate .hp-shot { margin: 22px 22px 0; }
+    .hp-card--generate .hp-body { padding-left: 0; }
+}
