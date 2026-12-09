@@ -2410,6 +2410,11 @@ body .hl-title {
 .cl-media--work img { object-fit: cover; }
 .cl-media--video { background: var(--ink); }
 .cl-media--video video { object-fit: cover; }
+/* Photo covers keep their own proportions: the frame takes the
+   picture's ratio, so nothing is cropped or stretched. */
+.cl-media--photo { aspect-ratio: var(--ar); }
+.cl-media--photo img { object-fit: contain; }
+.cl-media--video.cl-media--photo video { object-fit: contain; }
 
 .cl-media figcaption {
   position: absolute;

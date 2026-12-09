@@ -3,27 +3,23 @@
    (file name kept as playground.js so the <script> tags and
    history stay put; the page itself is "Pond")
    ------------------------------------------------------------
-   An open underwater canvas. Each thing Sisi cares about floats
-   somewhere on one big plane; you drag around to find it. Every
-   card sits as a small stack of prints; clicking one opens that
-   picture, and an entry holding several steps through them with
-   arrows.
+   An open underwater canvas, drawn as a pond in cross-section:
+   lily pads on the surface, reeds on the banks, seaweed and stones
+   on the bed. Each thing Sisi cares about is a soap bubble with its
+   name inside; the more photos it holds, the bigger the bubble. Clicking one pops it and opens its pictures.
 
    TO ADD SOMETHING NEW
    --------------------
    Add one object to the ITEMS array below. That's the only edit
-   needed — layout, stacking, the minimap and the lightbox all
-   read from it.
+   needed: the bubble, the minimap and the viewer all read from it.
 
      {
        title:  'What it is',
        tag:    'SMALL LABEL',            // shown under the title
-       x: 1200, y: 800,                  // world position, px
-       w: 260,  h: 200,                  // card width / image height
-       rot: -3,                          // resting tilt, degrees
-       note:  'A sentence for the lightbox.',
+       x: 1200, y: 800,                  // bubble's top-left, world px
+       note:  'A sentence for the viewer.',
        link:  'prototype.html',          // optional "read more"
-       images: ['one.png', 'two.png']    // 2+ images  ->  a stack
+       images: ['one.png', 'two.png']    // what the viewer shows
      }
 
    Bare filenames resolve to assets/images/. Anything starting
@@ -46,78 +42,72 @@
   /* How deep the bottom of the world reads as, for the gauge. */
   var MAX_DEPTH_M = 40;
 
+  /* Each interest is a bubble. Its size follows how many photos it
+     holds (see bubbleSize), so the fuller sets read as bigger
+     bubbles. x / y is the bubble's top-left corner in world px. */
   var ITEMS = [
-    /* ===== SURFACE — the loud, outdoor, competitive ones ===== */
+    /* ===== NEAR THE SURFACE — the loud, outdoor, competitive ones ===== */
     {
-      icon: 'tennis', title: 'Tennis', tag: 'Varsity',
-      x: 168, y: 232, w: 250, h: 195, rot: -0.8,
+      title: 'Tennis', tag: 'Varsity',
+      x: 470, y: 290,
       note: 'Picked it up my first week of high school and finished as a varsity player. We took the championship, the first one in fourteen years.',
       images: ['tennis.jpg', 'pond/tennis-2.webp', 'pond/tennis-3.webp', 'pond/tennis-4.webp']
     },
     {
-      icon: 'volleyball', title: 'Volleyball', tag: 'Varsity',
-      x: 636, y: 151, w: 225, h: 250, rot: 3.5,
+      title: 'Volleyball', tag: 'Varsity',
+      x: 905, y: 150,
       note: 'Taught myself the basics in 9th grade out of pure stubbornness, made varsity, finished second at a major tournament. Still playing intramural.',
       images: ['volleyball.jpg', 'pond/volleyball-2.webp']
     },
     {
-      icon: 'track', title: 'Track & Field', tag: 'Varsity',
-      x: 1085, y: 268, w: 245, h: 200, rot: 3.7,
+      title: 'Track & Field', tag: 'Varsity',
+      x: 1210, y: 420,
       note: 'The sport where I found out I had a natural talent. No formal training, first place two years running, then top five throughout the circuit.',
       images: ['tandf.jpeg', 'pond/track-2.webp']
     },
     {
-      icon: 'art', title: 'Art & Drawing', tag: 'Self-learned',
-      x: 1567, y: 207, w: 255, h: 215, rot: -2.2,
+      title: 'Art & Drawing', tag: 'Self-learned',
+      x: 1600, y: 170,
       note: 'On the school art team through high school, with work exhibited internationally and a few pieces that picked up awards. Still the fastest way I have of saying something.',
       images: ['drawing2.jpg', 'pond/drawing-a.webp', 'pond/drawing-b.webp', 'pond/drawing-c.webp',
                'pond/drawing-d.webp', 'pond/drawing-e.webp', 'pond/drawing-f.webp']
     },
     {
       kind: 'note',
-      x: 2056, y: 292, w: 330, rot: -1.3,
+      x: 1930, y: 600, w: 290,
       html: 'Everything here floats. Drag anywhere to swim, and the deeper you go the quieter it gets.<br><em>none of this was assigned</em>'
     },
 
-    /* ===== MID WATER — the slow, indoor, practised ones ===== */
+    /* ===== MID WATER — the slow, practised ones ===== */
     {
-      icon: 'opera', title: 'Peking Opera', tag: 'Since 1st grade',
-      x: 339, y: 811, w: 235, h: 235, rot: 2.6,
+      title: 'Peking Opera', tag: 'Since 1st grade',
+      x: 420, y: 860,
       note: 'Learning it since first grade. I have performed abroad and at the National Theatre, and kept performing at international events through high school.',
       images: ['oprea.jpg']
     },
     {
-      icon: 'calligraphy', title: 'Calligraphy', tag: 'Certified',
-      x: 855, y: 747, w: 250, h: 195, rot: 0.0,
-      note: 'Started in first grade, certified later. In high school I ran calligraphy for the Chinese Culture Club, especially around Lunar New Year.',
-      images: ['shufa.jpg']
-    },
-    {
-      icon: 'piano', title: 'Piano', tag: 'Since age five',
-      x: 1331, y: 723, w: 240, h: 225, rot: 1.2,
+      title: 'Piano', tag: 'Since age five',
+      x: 1010, y: 930,
       note: 'Five years old, then a long break, then self-teaching hard classical pieces to audition for the school music team. Two years of auditions before I got the spot.',
       images: ['piano.jpg', 'pond/piano-2.webp']
-    },
-    {
-      icon: 'crochet', title: 'Crochet', tag: 'Quiet hours',
-      x: 1819, y: 692, w: 220, h: 230, rot: -4.5,
-      note: 'Taught myself in my last year of high school. It is the hobby I reach for when I need my head to go quiet.',
-      images: ['crochet.jpg']
     },
 
     /* ===== THE BOTTOM ===== */
     {
-      icon: 'diving', title: 'Scuba Diving', tag: 'Advanced certified',
-      x: 545, y: 1290, w: 330, h: 250, rot: -3.1,
+      title: 'Scuba Diving', tag: 'Advanced certified',
+      x: 1640, y: 1330,
       note: 'Advanced certified. Being underwater is the closest thing I know to entering a different world, and it is where the rest of this page came from.',
       images: ['diving.jpg']
     },
     {
       kind: 'note',
-      x: 1530, y: 1356, w: 300, rot: 0.1,
+      x: 640, y: 1500, w: 280,
       html: 'You have reached the bottom.<br><em>Thanks for swimming all the way down.</em>'
     }
   ];
+
+  /* One photo makes a small bubble; every extra photo makes it grow. */
+  function bubbleSize(n) { return Math.round(176 + 30 * (n - 1)); }
 
   /* ============================================================
      SETUP
@@ -191,94 +181,246 @@
 
 
   /* ============================================================
-     COVERS
-     Each interest is shown by a small drawing of its own, set on a
-     tile like a label in a specimen drawer; the photos wait inside
-     for the viewer. Drawn on a 120 x 120 grid, ink lines with
-     pink and blue fills.
-     ============================================================ */
-  var INK = '#17171B', PK = '#FF8FB8', PKS = '#FFE4EE', BL = '#4E8BC4', BLS = '#E2EFFC', BLD = '#1D4F86';
-  function svg(inner) {
-    return '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke="' + INK +
-           '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
-  }
-  var ICONS = {
-    tennis: svg(
-      '<ellipse cx="50" cy="46" rx="24" ry="30" transform="rotate(-35 50 46)" fill="#fff"/>' +
-      '<path d="M36 30 L66 64 M30 42 L58 72 M44 24 L72 56 M58 22 L34 64 M68 30 L44 72 M48 20 L28 52" stroke-width="1.4" opacity=".5"/>' +
-      '<path d="M66 72 L88 100" stroke-width="7"/>' +
-      '<circle cx="90" cy="38" r="12" fill="' + PK + '"/>' +
-      '<path d="M80 31 Q90 38 80 46 M100 31 Q90 38 100 46" stroke="#fff" stroke-width="2"/>'),
-    volleyball: svg(
-      '<circle cx="60" cy="58" r="32" fill="#fff"/>' +
-      '<path d="M60 26 Q46 50 60 58 Q74 66 88 46" />' +
-      '<path d="M60 58 Q56 76 70 89" />' +
-      '<path d="M60 58 Q42 62 30 52" />' +
-      '<path d="M60 26 Q46 50 60 58 L30 52 Q36 34 60 26 Z" fill="' + BL + '" stroke="none" opacity=".9"/>' +
-      '<path d="M60 58 Q74 66 88 46 Q94 68 70 89 Q56 76 60 58 Z" fill="' + PK + '" stroke="none" opacity=".9"/>' +
-      '<circle cx="60" cy="58" r="32"/>' +
-      '<path d="M44 102 h32" stroke-width="2" opacity=".35"/>'),
-    track: svg(
-      '<rect x="16" y="34" width="88" height="52" rx="26" fill="' + BLS + '"/>' +
-      '<rect x="26" y="44" width="68" height="32" rx="16" fill="#fff"/>' +
-      '<rect x="36" y="54" width="48" height="12" rx="6" fill="' + PKS + '"/>' +
-      '<path d="M60 34 v10" stroke="' + PK + '" stroke-width="3"/>' +
-      '<path d="M86 22 v20 M86 22 h14 l-4 5 l4 5 h-14" fill="' + PK + '"/>'),
-    art: svg(
-      '<path d="M22 92 C34 70 48 86 60 70 S84 64 96 82" stroke="' + BL + '" stroke-width="5"/>' +
-      '<path d="M30 30 C42 26 50 40 62 36" stroke="' + PK + '" stroke-width="5"/>' +
-      '<path d="M78 18 L96 36 L52 80 L32 86 L38 66 Z" fill="#fff"/>' +
-      '<path d="M38 66 L52 80 M70 26 L88 44"/>' +
-      '<path d="M32 86 L36 74 L44 82 Z" fill="' + INK + '"/>'),
-    opera: svg(
-      '<path d="M60 18 C86 18 96 38 94 60 C92 86 76 102 60 102 C44 102 28 86 26 60 C24 38 34 18 60 18 Z" fill="#fff"/>' +
-      '<path d="M60 18 C70 34 70 50 60 60 C50 50 50 34 60 18 Z" fill="' + PK + '"/>' +
-      '<path d="M34 48 Q44 38 54 48 M66 48 Q76 38 86 48" stroke-width="4"/>' +
-      '<path d="M36 54 Q44 62 52 54 Z M68 54 Q76 62 84 54 Z" fill="' + INK + '"/>' +
-      '<path d="M32 66 Q40 78 46 70 M88 66 Q80 78 74 70" stroke="' + BL + '" stroke-width="4"/>' +
-      '<path d="M50 84 Q60 90 70 84" stroke="' + PK + '" stroke-width="4"/>'),
-    calligraphy: svg(
-      '<rect x="20" y="22" width="56" height="78" rx="2" fill="#fff"/>' +
-      '<text x="48" y="78" text-anchor="middle" font-size="50" fill="' + INK + '" stroke="none" ' +
-        'font-family="\'Songti SC\',\'STSong\',\'Noto Serif CJK SC\',\'SimSun\',serif">書</text>' +
-      '<rect x="62" y="80" width="10" height="10" fill="' + PK + '" stroke="none"/>' +
-      '<path d="M96 16 L90 70" stroke-width="5"/>' +
-      '<path d="M86 70 L94 70 L91 88 Q90 92 89 88 Z" fill="' + INK + '"/>'),
-    piano: svg(
-      '<rect x="14" y="30" width="92" height="60" rx="4" fill="#fff"/>' +
-      '<path d="M27 30 V90 M40 30 V90 M53 30 V90 M66 30 V90 M79 30 V90 M92 30 V90" stroke-width="2"/>' +
-      '<path d="M23 30 h8 v34 h-8 Z M36 30 h8 v34 h-8 Z M62 30 h8 v34 h-8 Z M75 30 h8 v34 h-8 Z M88 30 h8 v34 h-8 Z" fill="' + INK + '" stroke="none"/>' +
-      '<path d="M40 64 h13 v26 h-13 Z" fill="' + PK + '" stroke="none" opacity=".85"/>' +
-      '<path d="M84 14 v12 M84 14 l8 -2" stroke="' + BL + '"/><circle cx="81" cy="27" r="3.5" fill="' + BL + '" stroke="none"/>'),
-    crochet: svg(
-      '<circle cx="54" cy="66" r="30" fill="' + PK + '"/>' +
-      '<path d="M28 54 Q54 44 80 58 M26 68 Q54 56 84 72 M32 82 Q56 70 80 86 M44 38 Q36 64 48 94 M64 37 Q74 66 62 95" stroke="#fff" stroke-width="2.4"/>' +
-      '<circle cx="54" cy="66" r="30"/>' +
-      '<path d="M84 72 C96 80 100 96 88 102 S70 96 78 88" stroke="' + PK + '"/>' +
-      '<path d="M98 14 L72 54" stroke="' + BL + '" stroke-width="4"/>' +
-      '<path d="M72 54 q-4 4 0 6" stroke="' + BL + '" stroke-width="3"/>'),
-    diving: svg(
-      '<path d="M18 52 Q18 36 34 36 H86 Q102 36 102 52 V60 Q102 76 86 76 H72 L66 68 H54 L48 76 H34 Q18 76 18 60 Z" fill="' + BLS + '"/>' +
-      '<path d="M28 44 H52 V68 H34 Q28 68 28 62 Z M68 44 H92 V62 Q92 68 86 68 H68 Z" fill="#fff"/>' +
-      '<path d="M34 50 L42 58" stroke="' + BL + '" stroke-width="2"/>' +
-      '<path d="M74 50 L82 58" stroke="' + BL + '" stroke-width="2"/>' +
-      '<path d="M102 56 h6 V30" stroke-width="4"/>' +
-      '<circle cx="104" cy="18" r="5" fill="#fff"/><circle cx="96" cy="8" r="3" fill="#fff"/>' +
-      '<path d="M22 96 Q40 88 58 96 T94 96" stroke="' + BL + '" opacity=".6"/>')
-  };
-  var TILES = [PKS, BLS, '#F3F1ED'];
+     THE POND ITSELF
+     A cross-section: lily pads on the surface with their stems
+     running all the way down, reeds along both banks, seaweed and
+     stones on the bed, a few streams of bubbles and two small
+     schools of fish. All drawn here in the site's pink and blue.
 
-  function coverFor(item, i) {
-    var wrap = document.createElement('div');
-    wrap.className = 'pg-cover';
-    wrap.style.setProperty('--h', item.h + 'px');
-    wrap.style.background = TILES[i % TILES.length];
-    var n = item.images.length;
-    wrap.innerHTML =
-      '<span class="pg-cover-no">No. ' + ('0' + (item.no)).slice(-2) + '</span>' +
-      (ICONS[item.icon] || '') +
-      '<span class="pg-cover-count">' + n + (n === 1 ? ' photo' : ' photos') + ' &rarr;</span>';
-    return wrap;
+     The still parts are one SVG, painted once. Everything that
+     moves is its own small element animated with CSS transforms,
+     which the browser can slide around without repainting.
+     ============================================================ */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var BED = WORLD.h - 120;                 // where the pond floor starts
+
+  function sceneSvg(w, h, inner, cls) {
+    return '<svg class="' + (cls || '') + '" xmlns="' + SVGNS + '" width="' + w + '" height="' + h +
+           '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+
+  function piece(cls, x, y, w, h, html, vars) {
+    var el = document.createElement('div');
+    el.className = 'pg-deco ' + cls;
+    el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;' + (vars || '');
+    el.innerHTML = html;
+    world.appendChild(el);
+    return el;
+  }
+
+  /* A lily pad seen from just below the surface: a flat disc with its
+     notch, a few veins, and sometimes a lotus standing out of the water. */
+  function padSvg(cx, cy, r, flower) {
+    var notch = 'M' + cx + ' ' + cy + ' L' + (cx + r * 0.95) + ' ' + (cy - r * 0.05) + ' L' + (cx + r * 0.95) + ' ' + (cy + r * 0.12) + ' Z';
+    var g = '<ellipse cx="' + cx + '" cy="' + (cy + 3) + '" rx="' + r + '" ry="' + (r * 0.2) + '" fill="#1D4F86" opacity=".12"/>' +
+            '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + r + '" ry="' + (r * 0.18) + '" fill="url(#pgPad)"/>' +
+            '<path d="' + notch + '" fill="#FBFAF8"/>' +
+            '<path d="M' + (cx - r * 0.7) + ' ' + cy + ' Q' + cx + ' ' + (cy - 2) + ' ' + (cx + r * 0.6) + ' ' + (cy - r * 0.08) +
+              ' M' + (cx - r * 0.4) + ' ' + (cy + r * 0.12) + ' L' + cx + ' ' + cy + ' L' + (cx - r * 0.3) + ' ' + (cy - r * 0.13) +
+              '" stroke="#E2EFFC" stroke-width="1.4" fill="none" opacity=".7"/>';
+    if (flower) {
+      var fx = cx - r * 0.25, fy = cy - 4;
+      g += '<g transform="translate(' + fx + ' ' + fy + ')">' +
+           '<path d="M0 0 C-14 -6 -22 -20 -18 -34 C-8 -26 -3 -14 0 0 Z" fill="#FFB3CF"/>' +
+           '<path d="M0 0 C14 -6 22 -20 18 -34 C8 -26 3 -14 0 0 Z" fill="#FFB3CF"/>' +
+           '<path d="M0 0 C-9 -12 -10 -30 0 -44 C10 -30 9 -12 0 0 Z" fill="#FF8FB8"/>' +
+           '<path d="M0 -6 C-4 -14 -4 -26 0 -34" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>' +
+           '</g>';
+    }
+    return g;
+  }
+
+  /* One reed blade: a long tapered leaf with a gentle curve. */
+  function blade(x0, h, lean, wid) {
+    var top = -h, cx = x0 + lean * 0.4, tx = x0 + lean;
+    return '<path d="M' + (x0 - wid) + ' 0 Q' + (cx - wid * 0.6) + ' ' + (top * 0.55) + ' ' + tx + ' ' + top +
+           ' Q' + (cx + wid * 0.6) + ' ' + (top * 0.55) + ' ' + (x0 + wid) + ' 0 Z"/>';
+  }
+
+  function buildScene() {
+    var W = WORLD.w, H = WORLD.h;
+    var SURF = 34;                         // the waterline, in world px
+
+    /* ---------- the still layer ---------- */
+    var pads = [
+      { x: 780,  r: 92,  f: true  },
+      { x: 905,  r: 58,  f: false },
+      { x: 1395, r: 104, f: false },
+      { x: 1520, r: 62,  f: true  },
+      { x: 2010, r: 96,  f: true  },
+      { x: 2190, r: 70,  f: false }
+    ];
+    var stems = '', padsG = '';
+    pads.forEach(function (p, i) {
+      var sway = (i % 2 ? 1 : -1) * (60 + i * 14);
+      stems += '<path d="M' + p.x + ' ' + (SURF + 6) + ' C' + (p.x + sway) + ' ' + (H * 0.35) + ' ' +
+               (p.x - sway) + ' ' + (H * 0.7) + ' ' + (p.x + sway * 0.3) + ' ' + (BED + 30) + '"/>';
+      padsG += padSvg(p.x, SURF, p.r, p.f);
+    });
+
+    /* The floor: a soft bank of silt, then stones on top of it. */
+    var bed = 'M0 ' + (BED + 40) + ' C 300 ' + (BED - 10) + ' 600 ' + (BED + 30) + ' 900 ' + (BED + 10) +
+              ' S 1500 ' + (BED - 20) + ' 1800 ' + (BED + 14) + ' S 2300 ' + (BED + 30) + ' ' + W + ' ' + (BED - 6) +
+              ' L' + W + ' ' + H + ' L0 ' + H + ' Z';
+    var stones = '';
+    var ST = [
+      [140, 62, 26, '#2C5F96'], [205, 30, 14, '#3D74AD'], [470, 40, 18, '#FF8FB8'], [520, 22, 10, '#E2EFFC'],
+      [860, 74, 30, '#24548A'], [940, 34, 15, '#3D74AD'], [1180, 26, 12, '#FFB3CF'], [1330, 52, 22, '#2C5F96'],
+      [1660, 88, 34, '#24548A'], [1760, 38, 16, '#3D74AD'], [1980, 28, 12, '#E2EFFC'], [2140, 58, 24, '#2C5F96'],
+      [2215, 24, 11, '#FF8FB8'], [2420, 46, 20, '#3D74AD']
+    ];
+    ST.forEach(function (t) {
+      var y = BED + 30 + (t[0] % 7) * 6;
+      stones += '<ellipse cx="' + t[0] + '" cy="' + y + '" rx="' + t[1] + '" ry="' + t[2] + '" fill="' + t[3] + '"/>' +
+                '<ellipse cx="' + (t[0] - t[1] * 0.25) + '" cy="' + (y - t[2] * 0.45) + '" rx="' + (t[1] * 0.45) + '" ry="' + (t[2] * 0.22) +
+                '" fill="#fff" opacity=".16"/>';
+    });
+    /* A small scallop shell, half buried. */
+    stones += '<g transform="translate(1250 ' + (BED + 50) + ')">' +
+              '<path d="M-22 0 A22 22 0 0 1 22 0 Z" fill="#FFE4EE"/>' +
+              '<path d="M0 0 L-16 -14 M0 0 L-6 -20 M0 0 L6 -20 M0 0 L16 -14" stroke="#FF8FB8" stroke-width="1.6"/></g>';
+
+    var defs =
+      '<defs>' +
+        '<linearGradient id="pgStem" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '">' +
+          '<stop offset="0" stop-color="#4E8BC4" stop-opacity=".45"/>' +
+          '<stop offset="1" stop-color="#BFDDF7" stop-opacity=".35"/></linearGradient>' +
+        '<linearGradient id="pgPad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#7FB0DD"/><stop offset="1" stop-color="#4E8BC4"/></linearGradient>' +
+        '<linearGradient id="pgBed" gradientUnits="userSpaceOnUse" x1="0" y1="' + (BED - 20) + '" x2="0" y2="' + H + '">' +
+          '<stop offset="0" stop-color="#2B5E95"/><stop offset="1" stop-color="#143C68"/></linearGradient>' +
+        '<linearGradient id="pgSurf" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '</defs>';
+
+    /* The underside of the surface: a bright, slightly wavy line. */
+    var surf = '<path d="M0 ' + SURF + ' Q 120 ' + (SURF - 5) + ' 240 ' + SURF + ' T 480 ' + SURF + ' T 720 ' + SURF +
+               ' T 960 ' + SURF + ' T 1200 ' + SURF + ' T 1440 ' + SURF + ' T 1680 ' + SURF + ' T 1920 ' + SURF +
+               ' T 2160 ' + SURF + ' T 2400 ' + SURF + ' T 2640 ' + SURF + '" stroke="#fff" stroke-width="2" fill="none" opacity=".9"/>' +
+               '<rect x="0" y="' + SURF + '" width="' + W + '" height="60" fill="url(#pgSurf)" opacity=".55"/>';
+
+    var still = document.createElement('div');
+    still.className = 'pg-scene';
+    still.setAttribute('aria-hidden', 'true');
+    still.innerHTML = sceneSvg(W, H,
+      defs + surf +
+      '<g fill="none" stroke="url(#pgStem)" stroke-width="3" stroke-linecap="round">' + stems + '</g>' +
+      '<path d="' + bed + '" fill="url(#pgBed)"/>' + stones + padsG);
+    world.appendChild(still);
+
+    /* ---------- reeds along both banks ---------- */
+    var reedDefs = '<defs><linearGradient id="pgReed" x1="0" y1="0" x2="0" y2="1">' +
+                   '<stop offset="0" stop-color="#1D4F86"/><stop offset=".55" stop-color="#4E8BC4"/>' +
+                   '<stop offset="1" stop-color="#9FC6EE"/></linearGradient></defs>';
+    function reeds(x, h, flip, dur, delay) {
+      var w = 190, out = '';
+      var spec = [[60, 1, -30, 7], [95, 0.86, 26, 6], [130, 0.72, 60, 5.5], [30, 0.64, -50, 5], [150, 0.5, 40, 4.5]];
+      spec.forEach(function (b) { out += blade(b[0], h * b[1], b[2] * (flip ? -1 : 1), b[3]); });
+      /* Two cattails standing above the leaves. */
+      var cat = '';
+      [[78, 1.04], [112, 0.92]].forEach(function (c) {
+        var top = -h * c[1];
+        cat += '<path d="M' + c[0] + ' 0 L' + c[0] + ' ' + top + '" stroke="#1D4F86" stroke-width="2.4"/>' +
+               '<rect x="' + (c[0] - 6) + '" y="' + (top + 26) + '" width="12" height="70" rx="6" fill="#1D4F86"/>' +
+               '<path d="M' + c[0] + ' ' + (top + 26) + ' L' + c[0] + ' ' + top + '" stroke="#1D4F86" stroke-width="1.6"/>';
+      });
+      var inner = '<g transform="translate(0 ' + h * 1.08 + ')"><g fill="url(#pgReed)">' + out + '</g>' + cat + '</g>';
+      piece('pg-reeds', x, BED + 60 - h * 1.08, w, h * 1.08,
+        sceneSvg(w, Math.round(h * 1.08), reedDefs + inner), '--dur:' + dur + 's;--delay:' + delay + 's;');
+    }
+    reeds(-30, 1180, false, 11, -2);
+    reeds(120, 860, true, 13, -6);
+    reeds(W - 250, 1260, true, 12, -4);
+    reeds(W - 120, 900, false, 10, -1);
+
+    /* ---------- seaweed on the bed ---------- */
+    function weed(x, h, color, dur, delay) {
+      var w = 90, ribbons = '';
+      [[30, 1, 1], [52, 0.78, -1], [70, 0.6, 1]].forEach(function (r) {
+        var hh = h * r[1], s = r[2] * 14, x0 = r[0];
+        ribbons += '<path d="M' + (x0 - 5) + ' ' + h + ' C' + (x0 - 5 + s) + ' ' + (h - hh * 0.3) + ' ' + (x0 - 5 - s) + ' ' + (h - hh * 0.6) +
+                   ' ' + (x0 + s * 0.4) + ' ' + (h - hh) + ' C' + (x0 + 5 - s) + ' ' + (h - hh * 0.6) + ' ' + (x0 + 5 + s) + ' ' + (h - hh * 0.3) +
+                   ' ' + (x0 + 5) + ' ' + h + ' Z"/>';
+      });
+      piece('pg-weed', x, BED + 50 - h, w, h,
+        sceneSvg(w, h, '<g fill="' + color + '">' + ribbons + '</g>'),
+        '--dur:' + dur + 's;--delay:' + delay + 's;');
+    }
+    weed(300, 230, '#FF8FB8', 7, -1);
+    weed(360, 160, '#BFDDF7', 8.5, -3);
+    weed(1010, 280, '#BFDDF7', 9, -2);
+    weed(1090, 190, '#FFB3CF', 7.5, -5);
+    weed(1880, 250, '#FF8FB8', 8, -4);
+    weed(1950, 170, '#BFDDF7', 6.5, -1.5);
+    weed(2330, 210, '#FFB3CF', 9.5, -3);
+
+    /* ---------- bubbles rising from the bed ---------- */
+    [[520, 9], [1290, 11], [2060, 10]].forEach(function (v, k) {
+      var html = '';
+      for (var j = 0; j < 4; j++) {
+        var size = 5 + ((j * 7 + k * 3) % 9);
+        html += '<i style="--s:' + size + 'px;--x:' + (((j * 13 + k * 5) % 22) - 11) + 'px;--dur:' + (v[1] + (j % 3)) +
+                's;--delay:' + (-(j * v[1] / 4)).toFixed(2) + 's"></i>';
+      }
+      piece('pg-vent', v[0], BED - 1000, 40, 1000, html);
+    });
+
+    /* ---------- two small schools of fish ---------- */
+    var tiny = '<path d="M20.5 9.5 L29 2.8 Q27.2 9.5 29 16.2 Z"/>' +
+               '<path d="M1 9.6 C3.6 3.4 10.6 1.8 16.4 3.6 C19.8 4.7 21.6 7 22.4 9.5 C21.6 12 19.8 14.3 16.4 15.4 C10.6 17.2 3.6 15.6 1 9.6 Z"/>';
+    function school(y, color, dur, delay, dir) {
+      var spots = [[0, 18], [34, 0], [46, 34], [80, 14], [96, 44]];
+      var html = '';
+      spots.forEach(function (sp, j) {
+        html += '<span style="left:' + sp[0] + 'px;top:' + sp[1] + 'px;--bd:' + (1.6 + j * 0.25) + 's">' +
+                sceneSvg(30, 19, '<g fill="' + color + '">' + tiny + '</g>') + '</span>';
+      });
+      piece('pg-school' + (dir < 0 ? ' is-rtl' : ''), 0, y, 140, 70, html,
+        '--dur:' + dur + 's;--delay:' + delay + 's;--run:' + (W + 200) + 'px;');
+    }
+    school(700, 'rgba(29,79,134,.42)', 70, -20, 1);
+    school(1130, 'rgba(255,143,184,.75)', 90, -55, -1);
+  }
+
+  /* ============================================================
+     BUBBLE INTERACTION
+     Hover: the bubble wobbles as if touched, then settles.
+     Click: it pops into droplets, the viewer opens, and when the
+     viewer closes the bubble blows back up in place.
+     ============================================================ */
+  var popped = null;
+
+  function bindBubble(el, bubble, item) {
+    el.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch' || el.classList.contains('is-popping')) return;
+      el.classList.remove('is-wobble');
+      void el.offsetWidth;                 // restart the wobble each time
+      el.classList.add('is-wobble');
+    });
+    el.addEventListener('animationend', function (e) {
+      if (e.animationName === 'pgWobble') el.classList.remove('is-wobble');
+    });
+    el.addEventListener('click', function () {
+      if (dragMoved) return;               // that click was the end of a drag
+      if (reduceMotion) { openViewer(item); return; }
+      if (el.classList.contains('is-popping')) return;
+      el.classList.remove('is-wobble', 'is-reform');
+      el.classList.add('is-popping');
+      popped = el;
+      setTimeout(function () { openViewer(item); }, 260);
+    });
+  }
+
+  /* Called when the viewer closes. */
+  function reformBubble() {
+    if (!popped) return;
+    var el = popped;
+    popped = null;
+    el.classList.remove('is-popping');
+    void el.offsetWidth;
+    el.classList.add('is-reform');
+    setTimeout(function () { el.classList.remove('is-reform'); }, 900);
   }
 
   /* ============================================================
@@ -290,82 +432,78 @@
   var counter = 0;
   ITEMS.forEach(function (item) { if (item.kind !== 'note') item.no = ++counter; });
 
+  buildScene();
+
   ITEMS.forEach(function (item, i) {
-    var el = document.createElement(item.kind === 'note' ? 'div' : 'button');
-    el.className = 'pg-item';
+    var isNote = item.kind === 'note';
+    var el = document.createElement(isNote ? 'div' : 'button');
+    el.className = isNote ? 'pg-item pg-item--note' : 'pg-item';
     el.style.left = item.x + 'px';
     el.style.top  = item.y + 'px';
-    el.style.setProperty('--w', item.w + 'px');
 
-    /* Each thing bobs on its own clock, otherwise the whole canvas
+    /* Each thing drifts on its own clock, otherwise the whole pond
        breathes in unison and reads as one animation instead of many. */
-    el.style.setProperty('--dur',   (7 + rand(i + 1) * 6).toFixed(2) + 's');
+    el.style.setProperty('--dur',   (8 + rand(i + 1) * 6).toFixed(2) + 's');
     el.style.setProperty('--delay', (-rand(i + 7) * 9).toFixed(2) + 's');
-    el.style.setProperty('--bob',   (-9 - rand(i + 13) * 13).toFixed(1) + 'px');
-    el.style.setProperty('--drift', ((rand(i + 21) - 0.5) * 18).toFixed(1) + 'px');
+    el.style.setProperty('--bob',   (-10 - rand(i + 13) * 12).toFixed(1) + 'px');
+    el.style.setProperty('--drift', ((rand(i + 21) - 0.5) * 16).toFixed(1) + 'px');
 
-    var tilt = document.createElement('div');
-    tilt.className = 'pg-tilt';
-    tilt.style.setProperty('--rot', (item.rot || 0) + 'deg');
-
-    if (item.kind === 'note') {
+    if (isNote) {
+      item.w = item.w || 280;
+      item.h = 110;
+      el.style.setProperty('--w', item.w + 'px');
       var note = document.createElement('p');
       note.className = 'pg-note';
       note.innerHTML = item.html;
-      tilt.appendChild(note);
+      el.appendChild(note);
     } else {
+      var n = item.images.length;
+      var d = bubbleSize(n);
+      item.w = item.h = d;
       el.type = 'button';
-      el.style.cssText += ';padding:0;border:0;background:none;font:inherit;text-align:left;';
-      el.setAttribute('aria-label',
-        item.title + (item.images.length > 1 ? ', ' + item.images.length + ' images' : ''));
+      el.style.setProperty('--d', d + 'px');
+      el.setAttribute('aria-label', item.title + ', ' + n + (n === 1 ? ' photo' : ' photos'));
 
-      var stack = document.createElement('div');
-      stack.className = 'pg-stack';
-
-      /* Blank sheets behind the photo are what make a card read as a
-         stack of prints, without paying to load more images up front.
-         Every card gets one so the effect is always visible; a card
-         that really does hold several pictures gets two, so the sets
-         still look deeper than the singles. */
-      var ghosts = item.images.length > 1 ? 2 : 1;
-      for (var g = 0; g < ghosts; g++) {
-        var ghost = document.createElement('div');
-        ghost.className = 'pg-card is-ghost';
-        var dir = (g % 2 === 0) ? 1 : -1;
-        ghost.style.setProperty('--gr', (dir * (2.5 + g * 1.6)).toFixed(1) + 'deg');
-        ghost.style.setProperty('--gx', (dir * (5 + g * 4)) + 'px');
-        ghost.style.setProperty('--gy', (4 + g * 4) + 'px');
-        stack.appendChild(ghost);
+      /* The bubble: clear glass at rest, its soap film blooming into
+         colour when you reach it. Both are still images rendered
+         ahead of time, tilted a little differently for each bubble
+         (the light always comes from the top left, like the sun
+         shafts). Inside, the interest is simply typeset. */
+      var tilt = 'style="transform:rotate(' + Math.round((rand(i + 31) - 0.5) * 40) + 'deg)"';
+      var v = 1 + i % 3;
+      var bubble = document.createElement('span');
+      bubble.className = 'pg-bubble';
+      bubble.innerHTML =
+        '<img class="pg-bubble-glass" src="../assets/images/pond/bubble-clear-' + v + '.webp?v=2" alt="" draggable="false" ' + tilt + '>' +
+        '<img class="pg-bubble-film" src="../assets/images/pond/bubble-' + v + '.webp" alt="" draggable="false" ' + tilt + '>' +
+        '<span class="pg-bubble-label">' +
+          '<span class="pg-bubble-no">' + ('0' + item.no).slice(-2) + '</span>' +
+          '<span class="pg-bubble-title"></span>' +
+          '<span class="pg-bubble-tag"></span>' +
+        '</span>';
+      bubble.querySelector('.pg-bubble-title').textContent = item.title;
+      bubble.querySelector('.pg-bubble-tag').textContent = item.tag;
+      var pop = document.createElement('span');
+      pop.className = 'pg-pop';
+      pop.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k < 10; k++) {
+        pop.insertAdjacentHTML('beforeend', '<i style="--a:' + (k * 36 + rand(i * 10 + k) * 18).toFixed(0) +
+          'deg;--r:' + (0.55 + rand(i * 10 + k + 3) * 0.25).toFixed(2) + ';--s:' + (4 + Math.round(rand(i + k * 5) * 5)) + 'px"></i>');
       }
+      bindBubble(el, bubble, item);
+      el.appendChild(bubble);
+      el.appendChild(pop);
 
-      var card = document.createElement('div');
-      card.className = 'pg-card is-top';
-      card.appendChild(coverFor(item, i));
-      stack.appendChild(card);
 
-      tilt.appendChild(stack);
-
-      var cap = document.createElement('div');
-      cap.className = 'pg-cap';
-      cap.innerHTML = '<div class="pg-cap-title"></div><div class="pg-cap-tag"></div>';
-      cap.querySelector('.pg-cap-title').textContent = item.title;
-      cap.querySelector('.pg-cap-tag').textContent   = item.tag;
-      tilt.appendChild(cap);
-
-      el.addEventListener('click', function () {
-        if (dragMoved) return;             // that click was the end of a drag
-        openViewer(item);
-      });
     }
 
-    el.appendChild(tilt);
     world.appendChild(el);
 
     /* Where this item's words sit in the world: the caption under a
-       photo, or the middle of a note. Its text colour is picked from
+       bubble, or the middle of a note. Its text colour is picked from
        the water there. */
     item.el = el;
-    item.textY = item.kind === 'note' ? item.y + 50 : item.y + item.h + 34;
+    item.textY = isNote ? item.y + 50 : item.y + item.h / 2;
   });
 
   /* ============================================================
@@ -597,9 +735,12 @@
        to stay legible, not so much that they crowd the photos — and
        the small uppercase tags, which can't be rescued at that size,
        fade out so the overview stays clean. */
-    var boost = zoom < 1 ? Math.pow(1 / zoom, 0.6) : 1;
-    world.style.setProperty('--pg-text-boost', boost.toFixed(3));
-    world.style.setProperty('--pg-tag-o', clamp((zoom - 0.45) / 0.15, 0, 1).toFixed(2));
+    /* Stepped rather than continuous: each change re-lays and redraws
+       every caption, so mid-zoom it moves in a few small steps instead
+       of repainting the whole pond on every frame. */
+    var boost = zoom < 1 ? Math.round(Math.pow(1 / zoom, 0.6) * 12) / 12 : 1;
+    setVar(world, '--pg-text-boost', boost.toFixed(3));
+    setVar(world, '--pg-tag-o', (Math.round(clamp((zoom - 0.45) / 0.15, 0, 1) * 4) / 4).toFixed(2));
     zoomOut.disabled = zoomT <= zoomMin + 0.001;
     zoomIn.disabled  = zoomT >= ZOOM_MAX - 0.001;
   }
@@ -766,6 +907,15 @@
     return hi > lo ? clamp((y - lo) / (hi - lo), 0, 1) : 0;
   }
 
+  /* Custom properties on :root restyle the whole page, so they are
+     only written when the value really changes. */
+  function setVar(el, name, v) {
+    var c = el._pgVars || (el._pgVars = {});
+    if (c[name] === v) return;
+    c[name] = v;
+    el.style.setProperty(name, v);
+  }
+
   function paintDepth() {
     var vh = viewH();
     var topD = depthAt(cam.y);
@@ -773,8 +923,8 @@
     var midD = depthAt(cam.y + vh / 2);
     fishDepth = midD;
 
-    root.style.setProperty('--pg-water-top', rgb(waterAt(topD)));
-    root.style.setProperty('--pg-water-bot', rgb(waterAt(botD)));
+    setVar(root, '--pg-water-top', rgb(waterAt(topD)));
+    setVar(root, '--pg-water-bot', rgb(waterAt(botD)));
 
     /* The water is painted from several samples down the screen, not
        just its two ends — zoomed out, a straight top-to-bottom blend
@@ -809,7 +959,8 @@
       setInk(item.el, inkAtDepth(d), cardAtDepth(d));
     });
 
-    rays.style.opacity = clamp(1 - topD * 3.4, 0, 1).toFixed(3);
+    var ro = clamp(1 - topD * 3.4, 0, 1).toFixed(2);
+    if (rays._pgO !== ro) { rays._pgO = ro; rays.style.opacity = ro; }
 
     knob.style.top = (midD * 100).toFixed(2) + '%';
     readEl.textContent = '−' + Math.round(midD * MAX_DEPTH_M) + ' m';
@@ -857,14 +1008,41 @@
 
   mapInner.style.paddingTop = (WORLD.h / WORLD.w * 100) + '%';
 
+  /* The map is the pond in miniature: the same water ramp from the
+     surface down, and each card as a tiny print in its own colour,
+     so it reads as the place rather than a scatter of dots. */
+  (function () {
+    var stops = [];
+    for (var k = 0; k <= 10; k++) {
+      stops.push(rgb(waterAt(depthAt(WORLD.h * k / 10))) + ' ' + (k * 10) + '%');
+    }
+    mapInner.style.background = 'linear-gradient(180deg,' + stops.join(',') + ')';
+  })();
+
   ITEMS.forEach(function (item) {
-    if (item.kind === 'note') return;
-    var dot = document.createElement('span');
-    dot.className = 'pg-map-dot';
-    dot.style.left = ((item.x + item.w / 2) / WORLD.w * 100) + '%';
-    dot.style.top  = ((item.y + 110)        / WORLD.h * 100) + '%';
-    mapInner.insertBefore(dot, mapView);
+    var mark = document.createElement('span');
+    if (item.kind === 'note') {
+      mark.className = 'pg-map-note';
+      mark.style.left  = (item.x / WORLD.w * 100) + '%';
+      mark.style.top   = ((item.y + 20) / WORLD.h * 100) + '%';
+      mark.style.width = (item.w / WORLD.w * 100) + '%';
+    } else {
+      mark.className = 'pg-map-bubble';
+      mark.style.left   = (item.x / WORLD.w * 100) + '%';
+      mark.style.top    = (item.y / WORLD.h * 100) + '%';
+      mark.style.width  = (item.w / WORLD.w * 100) + '%';
+      mark.style.height = (item.h / WORLD.h * 100) + '%';
+    }
+    mapInner.insertBefore(mark, mapView);
   });
+
+  /* The site's fish marks where you are, in the middle of the view box. */
+  mapView.innerHTML =
+    '<svg class="pg-map-fish" viewBox="0 0 30 19" aria-hidden="true">' +
+      '<path d="M20.5 9.5 L29 2.8 Q27.2 9.5 29 16.2 Z" fill="#1D4F86"/>' +
+      '<path d="M1 9.6 C3.6 3.4 10.6 1.8 16.4 3.6 C19.8 4.7 21.6 7 22.4 9.5 C21.6 12 19.8 14.3 16.4 15.4 C10.6 17.2 3.6 15.6 1 9.6 Z" fill="#4E8BC4"/>' +
+      '<circle cx="6" cy="8" r="1.7" fill="#17171B"/>' +
+    '</svg>';
 
   map.addEventListener('pointerdown', function (e) {
     var r = mapInner.getBoundingClientRect();
@@ -1018,6 +1196,7 @@
     thumbsEl.innerHTML = '';
     peekNext.removeAttribute('src');
     peekPrev.removeAttribute('src');
+    reformBubble();
   }
 
   lbVeil.addEventListener('click', closeViewer);
@@ -1043,9 +1222,8 @@
 
   /* ============================================================
      THE FISH
-     Sisi's own sprite (assets/images/fish1.png / fish2.png), drawn
-     at its natural pixel size — never scaled, stretched or cropped,
-     so the artwork keeps its proportions exactly as exported.
+     The site's own fish (the nav's home mark), drawn as a vector
+     sprite at its natural size.
 
      The two frames are near-identical poses, so they can't carry the
      animation on their own. The life comes from the motion instead:
@@ -1071,19 +1249,31 @@
 
   var ctx, cw = 0, ch = 0, dpr = 1;
 
-  /* Frames in cycle order. Any number works. */
-  var FRAME_FILES = ['fish1.png', 'fish2.png'];
-
-  var frames = FRAME_FILES.map(function (f) {
+  /* The site's fish: the same drawing as the home mark in the nav,
+     mirrored here to face right. Two frames: the second flicks the
+     tail, so the cycle below reads as swimming. Drawn as vectors at
+     the canvas's own resolution, so it stays crisp at any zoom. */
+  function fishFrame(tail) {
+    var body =
+      '<g transform="translate(30 0) scale(-1 1)">' +
+        '<g transform="rotate(' + tail + ' 21 9.5)"><path d="M20.5 9.5 L29 2.8 Q27.2 9.5 29 16.2 Z" fill="#1D4F86"/></g>' +
+        '<path d="M12.6 3.2 Q15.6 0.2 19.4 1.4 L17.6 4.6 Z" fill="#1D4F86"/>' +
+        '<path d="M1 9.6 C3.6 3.4 10.6 1.8 16.4 3.6 C19.8 4.7 21.6 7 22.4 9.5 C21.6 12 19.8 14.3 16.4 15.4 C10.6 17.2 3.6 15.6 1 9.6 Z" fill="#4E8BC4"/>' +
+        '<path d="M1 9.6 C3.6 15.6 10.6 17.2 16.4 15.4 C13 15.2 6 14.4 2.6 10.6 Z" fill="#E2EFFC" opacity=".9"/>' +
+        '<path d="M10.6 4.4 Q13.2 9.5 10.6 14.6" fill="none" stroke="#1D4F86" stroke-width=".9" stroke-linecap="round" opacity=".55"/>' +
+        '<circle cx="6" cy="8" r="1.7" fill="#17171B"/><circle cx="5.5" cy="7.5" r=".5" fill="#fff"/>' +
+        '<circle cx="7.6" cy="11.4" r="1.1" fill="#FF8FB8" opacity=".85"/>' +
+      '</g>';
+    var svgText = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 19" width="66" height="42">' + body + '</svg>';
     var im = new Image();
-    im.src = resolveSrc(f);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
     return im;
-  });
+  }
+  var frames = [fishFrame(-9), fishFrame(9)];
 
   /* Where the snout sits, as a fraction of the sprite's width from its
-     centre. The art isn't centred in its 64px box — the head sits to
-     the right — so bubbles need this to leave from the mouth. */
-  var SNOUT = 0.42;
+     centre: the mouth is at the right-hand tip once mirrored. */
+  var SNOUT = 0.46;
 
   var fish = { x: -900, y: -900, ang: 0, flip: false };
   var fishNose = { x: -900, y: -900 };     // set each frame by drawFish
@@ -1112,7 +1302,7 @@
   function initFish() {
     if (!fishOn) return;
     sizeCanvas();
-    for (var s = 0; s < 70; s++) {
+    for (var s = 0; s < 36; s++) {
       snow.push({
         x: Math.random() * cw,
         y: Math.random() * ch,
@@ -1203,7 +1393,7 @@
        slowly when resting so it never looks frozen. */
     frameClock += dt * (0.004 + Math.min(speed, 60) * 0.0009);
 
-    /* Down deep the water is nearly black and an orange fish would
+    /* Down deep the water is nearly black and the blue fish would
        disappear into it, so it carries its own pool of light. The
        sprite itself is never recoloured. */
     ctx.globalAlpha = fishAlpha;           // fades out over the nav / controls
@@ -1311,6 +1501,31 @@
   /* ============================================================
      MAIN LOOP
      ============================================================ */
+  /* The world is one GPU layer, so panning just slides it, with no
+     repainting. A layer keeps the sharpness it was drawn at, though,
+     so after a zoom settles it is dropped and rebuilt once, which
+     redraws it crisp at the new size. */
+  var shownView = null, moving = false, settleTimer = 0, zoomDirty = false, lastS = 0;
+  world.classList.add('is-moving');
+  function setMoving(on) {
+    if (on) {
+      clearTimeout(settleTimer);
+      settleTimer = 0;
+      moving = true;
+    } else if (!settleTimer) {
+      settleTimer = setTimeout(function () {
+        settleTimer = 0;
+        moving = false;
+        if (!zoomDirty) return;
+        zoomDirty = false;
+        world.classList.remove('is-moving');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { world.classList.add('is-moving'); });
+        });
+      }, 160);
+    }
+  }
+
   function frame(now) {
     var dt = lastT ? Math.min(now - lastT, 50) : 16;
     lastT = now;
@@ -1337,15 +1552,30 @@
     cam.x += (camT.x - cam.x) * ease;
     cam.y += (camT.y - cam.y) * ease;
 
-    var s = SCALE * zoom;
-    world.style.transform =
-      'translate3d(' + (-cam.x * s).toFixed(2) + 'px,' +
-                       (-cam.y * s).toFixed(2) + 'px,0) scale(' + s + ')';
+    /* Close enough is there: snap, so the loop can go quiet instead
+       of chasing a hundredth of a pixel forever. */
+    if (!dragging && Math.abs(camT.x - cam.x) < 0.05 && Math.abs(camT.y - cam.y) < 0.05) {
+      cam.x = camT.x;
+      cam.y = camT.y;
+    }
 
-    paintDepth();
-    paintChrome();
-    paintMap();
-    paintZoom();
+    /* Only touch the page when the view actually changed. A pond at
+       rest costs nothing but the fish. */
+    var s = SCALE * zoom;
+    var tx = (-cam.x * s).toFixed(1), ty = (-cam.y * s).toFixed(1);
+    var viewKey = tx + ',' + ty + ',' + s.toFixed(4);
+    if (viewKey !== shownView) {
+      shownView = viewKey;
+      if (s !== lastS) { zoomDirty = lastS !== 0; lastS = s; }
+      setMoving(true);
+      world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+      paintDepth();
+      paintChrome();
+      paintMap();
+      paintZoom();
+    } else if (moving) {
+      setMoving(false);
+    }
 
     if (fishOn && ctx) {
       /* Hide over the UI, but not mid-drag — a swim that happens to
@@ -1385,6 +1615,7 @@
       computeZoomMin();
       zoom = zoomT = clamp(zoomT, zoomMin, ZOOM_MAX);
       shownZoom = null;
+      shownView = null;
       clampCam(camT);
       clampCam(cam);
       sizeCanvas();

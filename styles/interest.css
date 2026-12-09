@@ -331,7 +331,7 @@ body {
    corner. (Above it would collide with "Back to surface".) */
 .pg-zoom {
   position: absolute;
-  right: 224px;                  /* minimap's 44px + 168px + a 12px gap */
+  right: 252px;                  /* minimap's 44px + 196px + a 12px gap */
   bottom: 40px;
   display: flex;
   align-items: center;
@@ -1160,3 +1160,301 @@ body .pg-title {
 body .pg-cover text { font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'SimSun', serif !important; }
 body .pg-lb-title { font-family: var(--font-serif) !important; font-weight: 400; font-size: 40px; letter-spacing: -0.015em; }
 .pg-lb-tag, .pg-info-meta { font-family: var(--font-mono) !important; letter-spacing: 0.06em; }
+
+/* ============================================================
+   POND, REFINED
+   Matte prints on quiet water. Everything here is chosen to stay
+   cheap to draw: nothing blurs what moves behind it, and the
+   texture is one still layer.
+   ============================================================ */
+
+/* The world is a GPU layer (playground.js keeps .is-moving on it and
+   rebuilds it once after each zoom, so it is crisp at rest). */
+.pg-world, .pg-item { will-change: auto; }
+.pg-world.is-moving { will-change: transform; }
+
+/* The sun shafts stay, but as plain light rather than a blend mode,
+   which the browser would otherwise recompute every frame. */
+.pg-rays { mix-blend-mode: normal; }
+.pg-ray {
+  background: linear-gradient(180deg,
+              rgba(255, 255, 255, 0.5) 0%,
+              rgba(255, 255, 255, 0.16) 45%,
+              rgba(255, 255, 255, 0) 100%);
+}
+
+/* ---- the bubbles ----
+   Each interest is a clear soap bubble with a drawing floating in
+   it. Like a real one, it is almost see-through in the middle and
+   bright at the rim, where a film of pink and blue slowly turns.
+   Size comes from playground.js (--d), by how many photos it holds. */
+.pg-item:not(.pg-item--note) {
+  width: var(--d);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pg-world { -webkit-user-select: none; user-select: none; }
+.pg-item:focus-visible { outline: none; }
+.pg-item:focus-visible .pg-bubble { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--pink-deep, #C2185B); }
+
+.pg-bubble {
+  position: relative;
+  display: block;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pg-bubble-glass,
+.pg-bubble-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The colour: hidden at rest, blooms in when you reach the bubble. */
+.pg-bubble-film {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.pg-item:hover .pg-bubble-film,
+.pg-item:focus-visible .pg-bubble-film,
+.pg-item.is-popping .pg-bubble-film { opacity: 1; }
+
+/* The name, typeset inside the glass. */
+.pg-bubble-label {
+  position: absolute;
+  inset: 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--pg-ink);
+  --tb: min(var(--pg-text-boost, 1), 1.3);
+}
+.pg-bubble-no {
+  font: 500 calc(10px * var(--tb)) / 1 var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.18em;
+  color: var(--pg-ink-soft);
+  margin-bottom: calc(var(--d) * 0.045);
+  transition: color 0.4s ease;
+}
+.pg-bubble-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 400;
+  font-size: calc((16px + var(--d) * 0.07) * var(--tb));
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pg-bubble-tag {
+  margin-top: calc(var(--d) * 0.04);
+  font: 500 calc(9px * var(--tb)) / 1.3 var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pg-ink-soft);
+  opacity: var(--pg-tag-o, 1);
+}
+.pg-item:hover .pg-bubble-no { color: var(--pink-deep, #C2185B); }
+
+/* Touched: it wobbles like a real bubble, then settles. */
+.pg-item.is-wobble .pg-bubble { animation: pgWobble 0.9s cubic-bezier(0.3, 0.7, 0.4, 1); }
+@keyframes pgWobble {
+  0%   { transform: scale(1, 1); }
+  18%  { transform: scale(1.07, 0.94); }
+  36%  { transform: scale(0.96, 1.05); }
+  54%  { transform: scale(1.03, 0.98); }
+  72%  { transform: scale(0.99, 1.01); }
+  100% { transform: scale(1.03, 1.03); }
+}
+.pg-item:hover .pg-bubble { transform: scale(1.03); }
+
+/* Clicked: the film snaps and scatters into droplets. */
+.pg-pop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--d);
+  height: var(--d);
+  pointer-events: none;
+}
+.pg-pop i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 20%, rgba(150, 203, 252, 0.9));
+  box-shadow: 0 0 0 1px rgba(78, 139, 196, 0.55);
+  opacity: 0;
+}
+.pg-item.is-popping .pg-bubble {
+  animation: pgPop 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.pg-item.is-popping .pg-pop i {
+  animation: pgSpray 0.6s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+@keyframes pgPop {
+  0%   { transform: scale(1);    opacity: 1; }
+  45%  { transform: scale(1.12); opacity: 0.8; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+@keyframes pgSpray {
+  0%   { opacity: 0;   transform: rotate(var(--a)) translateX(calc(var(--d) * 0.42)) scale(1); }
+  15%  { opacity: 1; }
+  100% { opacity: 0;   transform: rotate(var(--a)) translateX(calc(var(--d) * var(--r) + 34px)) translateY(18px) scale(0.4); }
+}
+
+/* Viewer closed: it blows back up where it was. */
+.pg-item.is-reform .pg-bubble { animation: pgReform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes pgReform {
+  0%   { transform: scale(0.15); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+
+/* ---- the pond around them ---- */
+.pg-scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.pg-scene svg { display: block; overflow: visible; }
+
+.pg-deco {
+  position: absolute;
+  pointer-events: none;
+}
+.pg-deco > svg { display: block; overflow: visible; }
+
+.pg-reeds,
+.pg-weed {
+  transform-origin: 50% 100%;
+  animation: pgSway var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.pg-weed { animation-name: pgWave; }
+@keyframes pgSway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
+@keyframes pgWave { from { transform: rotate(-4deg) skewX(3deg); } to { transform: rotate(4deg) skewX(-3deg); } }
+
+/* Bubble streams: each one rises, wobbles a little, and fades. */
+.pg-vent i {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--s);
+  height: var(--s);
+  margin-left: calc(var(--s) / -2 + var(--x));
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.08) 60%);
+  opacity: 0;
+  animation: pgRise var(--dur) cubic-bezier(0.4, 0, 0.7, 1) var(--delay) infinite;
+}
+@keyframes pgRise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  8%   { opacity: 0.9; }
+  50%  { transform: translate3d(10px, -500px, 0); }
+  85%  { opacity: 0.7; }
+  100% { transform: translate3d(-6px, -1000px, 0); opacity: 0; }
+}
+
+/* Schools of tiny fish crossing the pond. */
+.pg-school {
+  animation: pgSwimBy var(--dur) linear var(--delay) infinite;
+}
+.pg-school.is-rtl { animation-name: pgSwimBack; }
+.pg-school.is-rtl > span { transform: scaleX(-1); }
+.pg-school > span {
+  position: absolute;
+  width: 30px;
+  height: 19px;
+}
+.pg-school > span > svg { display: block; }
+@keyframes pgSwimBy   { from { transform: translate3d(-200px, 0, 0); } to { transform: translate3d(var(--run), 0, 0); } }
+@keyframes pgSwimBack { from { transform: translate3d(var(--run), 0, 0); } to { transform: translate3d(-200px, 0, 0); } }
+@keyframes pgFlick    { from { transform: translateY(-3px) rotate(-4deg); } to { transform: translateY(3px) rotate(4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-reeds, .pg-weed, .pg-vent i, .pg-school, .pg-school > span > svg { animation: none !important; }
+  .pg-vent { display: none; }
+}
+
+/* Notes drift inside the world, so they get a flat wash instead of
+   a blur of whatever is passing behind them. */
+.pg-note {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--pg-ink-halo) 62%, transparent);
+}
+
+/* ---- controls: solid, so nothing is re-blurred as the pond moves ---- */
+.pg-hint,
+.pg-zoom,
+.pg-surface-btn,
+.pg-map {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* ---- minimap: the pond in miniature ---- */
+.pg-map { width: 196px; box-shadow: 0 1px 2px rgba(23, 23, 27, 0.06), 0 14px 30px -20px rgba(23, 23, 27, 0.35); }
+.pg-map-inner { overflow: hidden; }
+.pg-map-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, rgba(226, 239, 252, 0.9));
+  box-shadow: 0 0 0 1px rgba(255, 143, 184, 0.7);
+}
+.pg-map-note {
+  position: absolute;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.85);
+}
+.pg-map-view {
+  border: 1.5px solid var(--pink-deep);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.pg-map-fish {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 10px;
+  margin: -5px 0 0 -8px;
+}
+.pg-map-label {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+}
+
+/* Sun shafts: soft-edged light drawn once, no live blur. */
+.pg-ray {
+  filter: none;
+  animation: none;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 90%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 90%);
+  opacity: 0.6;
+}
