@@ -77,7 +77,7 @@
             </div>
             <div>
                 <span>The outcome</span>
-                <p>A 12-page printed packet and a one-page session guide, finished this semester. The research behind it is handed to the spring team.</p>
+                <p>A 24-page printed packet and a one-page session guide, finished this semester. The research behind it is handed to the spring team.</p>
             </div>
         </div>
 
@@ -354,7 +354,7 @@
                     <span class="frame-body"><img id="scRoundA" src="../assets/images/scout/page-01.webp" width="1188" height="1836" alt="Final cover: Your First Two Sessions, with an Inside list of four parts"></span>
                     <span class="frame-body"><img id="scRoundB" src="../assets/images/scout/page-05.webp" width="1188" height="1836" alt="Final Session 1 page: a 30-minute session at a glance in four timed steps"></span>
                 </div>
-                <p class="gen-fid-note" aria-live="polite"><b>What changed</b><span id="scRoundNote">Twelve pages, printed as a booklet. The research moves to the front as four ideas, pages for grade bands and teen icebreakers join, and the cover says plainly what it&rsquo;s for: your first two sessions.</span></p>
+                <p class="gen-fid-note" aria-live="polite"><b>What changed</b><span id="scRoundNote">A 24-page printed booklet. The research moves to the front as four ideas, pages for grade bands and teen icebreakers join, a notes page follows every session, and the cover says plainly what it&rsquo;s for: your first two sessions.</span></p>
             </div>
         </section>
 
@@ -364,7 +364,7 @@
                 <span class="section-num">04</span>
                 <h2>The packet</h2>
             </div>
-            <p class="section-intro">All twelve pages, as they open in print. Read it before the first session, then keep Session 1 and the toolkit open on the table. Use the arrows or your keyboard, and click a page to see it full size.</p>
+            <p class="section-intro">All 24 pages, as they open in print. Ten pages to read before the first session, then eleven pages for session notes, filled in after each visit. Keep Session 1 and the toolkit open on the table. Use the arrows or your keyboard, and click a page to see it full size.</p>
 
             <div class="gen-book sc-book" id="scBook" tabindex="0" aria-roledescription="flipbook" aria-label="The tutoring packet">
                 <div class="sc-book-stage">
@@ -536,7 +536,7 @@
                  'Eight pages built around the session itself. An Inside index on the cover, one colour per part, and a timed bar so the 30 minutes read at a glance.'],
             v3: ['page-01', 'Final cover: Your First Two Sessions, with an Inside list of four parts',
                  'page-05', 'Final Session 1 page: a 30-minute session at a glance in four timed steps',
-                 'Twelve pages, printed as a booklet. The research moves to the front as four ideas, pages for grade bands and teen icebreakers join, and the cover says plainly what it&rsquo;s for: your first two sessions.']
+                 'A 24-page printed booklet. The research moves to the front as four ideas, pages for grade bands and teen icebreakers join, a notes page follows every session, and the cover says plainly what it&rsquo;s for: your first two sessions.']
         };
         var rb = document.getElementById('scRounds');
         if (rb) {
@@ -589,8 +589,12 @@
         /* Packet flipbook: spreads in reading order, cover and back alone. */
         var names = ['Cover', 'What makes tutoring work', 'Before your first session', 'Who you’re tutoring',
             'Session 1', 'Icebreakers that work with teens', 'Session 2', 'I do, we do, you do',
-            'Toolkit: what to do when', 'Let them do the thinking', 'Quick session notes', 'Before you head out'];
-        var spreads = [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12]];
+            'Toolkit: what to do when', 'Let them do the thinking'];
+        for (var q = 11; q <= 21; q++) names.push('Quick session notes');
+        names.push('More notes', 'About this packet', 'Before you head out');
+        var spreads = [[1]];
+        for (var q = 2; q < 24; q += 2) spreads.push([q, q + 1]);
+        spreads.push([24]);
         var book = document.getElementById('scBook');
         if (book) {
             var L = document.getElementById('scBookL'), R = document.getElementById('scBookR');
