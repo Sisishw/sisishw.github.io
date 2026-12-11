@@ -2593,7 +2593,7 @@ body .cl-label {
   .cl-card--wide .cl-media { border-right: 0; border-bottom: 1px solid rgba(23, 23, 27, 0.08); }
 }
 
-.cl-more { grid-column: 1 / -1; margin-top: 10px; }
+.cl-more { grid-column: 1 / -1; margin-top: 0; }
 .cl-more-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2638,4 +2638,35 @@ body .cl-mini-name {
 }
 @media (prefers-reduced-motion: reduce) {
   .cl-card, .cl-link, .cl-link span { transition: none; }
+}
+
+/* SCOUT: a compact row under the big cards, kept small on purpose. */
+.cl-compact {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 26px;
+  padding: 18px 26px 18px 18px;
+  border: 1px solid rgba(23, 23, 27, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  scroll-margin-top: 110px;
+}
+.cl-compact-cover { margin: 0; line-height: 0; }
+.cl-compact-cover img {
+  display: block;
+  width: 132px;
+  height: 132px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #8D29BF;
+}
+.cl-compact .cl-name { font-size: 1.7rem; margin: 6px 0 6px; }
+.cl-compact .cl-kicker span:first-child { color: var(--blue-deep); }
+.cl-compact .cl-text { max-width: 640px; }
+.cl-compact .cl-link:hover { background: var(--blue-deep); }
+@media (max-width: 1000px) {
+  .cl-compact { grid-template-columns: 96px 1fr; }
+  .cl-compact-cover img { width: 96px; height: 96px; }
+  .cl-compact .cl-link { grid-column: 1 / -1; justify-self: start; }
 }
